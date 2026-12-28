@@ -1,0 +1,7 @@
+# Isolated Audio Expert Environment: clovaai/aasist (MIT License)
+# Verified from https://github.com/clovaai/aasist/blob/main/requirements.txt
+# Note: upstream repo originally tested on torch==1.6.0 (CUDA 10.1), but AASIST-L inference works on modern PyTorch 2.x.
+# torchcontrib is only needed for optional SWA during upstream training, not inference.
+torch>=2.0.0
+numpy>=1.24.0
+soundfile>=0.12.1

@@ -1,0 +1,42 @@
+pipeline_version: "0.1.0"
+schema_versions:
+  feature_schema: "1.0.0"
+  output_schema: "1.0.0"
+
+runtime:
+  device: "auto"
+  fail_on_cpu_large_train: true
+  large_train_min_samples: 500
+  random_seed: 42
+  deterministic: true
+
+intake:
+  max_file_size_mb: 500
+  max_duration_sec: 3600
+  allowed_image_extensions: [".jpg", ".jpeg", ".png", ".webp", ".bmp"]
+  allowed_video_extensions: [".mp4", ".mov", ".mkv", ".avi", ".webm"]
+  allowed_audio_extensions: [".wav", ".flac", ".mp3", ".m4a", ".ogg", ".aac"]
+
+windowing:
+  window_sec: 2.0
+  stride_sec: 1.0
+  sample_fps: 2.0
+  max_frames_per_window: 8
+  audio_sample_rate: 16000
+  audio_track_index: 0
+
+storage:
+  artifacts_dir: "artifacts"
+  reports_dir: "artifacts/reports"
+  features_dir: "artifacts/features"
+  checkpoints_dir: "artifacts/checkpoints"
+  reference_library_path: "data/reference_library.json"
+  audit_log_path: "artifacts/audit/audit_log.jsonl"
+  retention_days: 30
+  store_thumbnails: true
+  max_thumbnails_per_case: 12
+
+privacy:
+  never_modify_original: true
+  log_access_events: true
+  send_to_external_apis: false

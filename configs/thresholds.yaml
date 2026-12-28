@@ -1,0 +1,47 @@
+active_profile: "default_triage"
+
+profiles:
+  default_triage:
+    description: "Balanced moderation triage profile routing borderline/conflicting/low-quality cases to human review."
+    low_threshold: 0.30
+    high_threshold: 0.70
+    min_segment_duration_sec: 1.0
+    hysteresis_gap_sec: 1.0
+    smoothing_window: 3
+    video_aggregation: "trimmed_mean_top_quantile"
+    top_quantile: 0.80
+    max_expert_disagreement: 0.40
+    min_valid_experts: 1
+    min_visual_quality: 0.25
+    min_audio_quality: 0.25
+    require_calibrated_for_definitive_label: true
+
+  high_recall_public_figure:
+    description: "Prioritizes lower false-negative rate (missed deepfakes) for high-sensitivity public-figure impersonation queues."
+    low_threshold: 0.20
+    high_threshold: 0.55
+    min_segment_duration_sec: 0.5
+    hysteresis_gap_sec: 1.5
+    smoothing_window: 3
+    video_aggregation: "trimmed_mean_top_quantile"
+    top_quantile: 0.85
+    max_expert_disagreement: 0.35
+    min_valid_experts: 1
+    min_visual_quality: 0.25
+    min_audio_quality: 0.25
+    require_calibrated_for_definitive_label: true
+
+  low_fpr_enforcement:
+    description: "Conservative profile reducing false-positive escalations while still sending ambiguous cases to human review."
+    low_threshold: 0.35
+    high_threshold: 0.82
+    min_segment_duration_sec: 1.5
+    hysteresis_gap_sec: 0.5
+    smoothing_window: 3
+    video_aggregation: "trimmed_mean_top_quantile"
+    top_quantile: 0.75
+    max_expert_disagreement: 0.30
+    min_valid_experts: 2
+    min_visual_quality: 0.35
+    min_audio_quality: 0.35
+    require_calibrated_for_definitive_label: true
