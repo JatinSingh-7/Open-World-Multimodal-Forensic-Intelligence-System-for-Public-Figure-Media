@@ -1,0 +1,64 @@
+# Byte-compiled / Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Virtual environments (keep isolated expert envs out of git)
+.venv/
+.venv-*/
+envs/
+venv/
+
+# Secrets & local env
+.env
+.env.local
+*.pem
+*.key
+
+# Datasets & processed media (never commit raw/private media)
+data/raw/
+data/processed/
+data/uploads/
+data/references_media/
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.aac
+
+# Model checkpoints & cached features (never commit large weights)
+artifacts/checkpoints/
+artifacts/features/
+artifacts/audit/
+artifacts/uploads/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.npz
+*.parquet
+
+# Preserve generated smoke reports for review
+!artifacts/reports/
+!artifacts/reports/**
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+tmp/

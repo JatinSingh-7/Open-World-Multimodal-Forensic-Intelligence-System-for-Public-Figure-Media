@@ -1,0 +1,521 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "smoke_sample_001",
+  "file": {
+    "sha256": "19711454490cecee001e53e05d3a1c5407c233c41cb2243a176c3ac73aa2cb21",
+    "filename": "synthetic_query_spliced.mkv",
+    "media_kind": "video",
+    "duration_seconds": 4.0,
+    "video_stream": true,
+    "audio_stream": true,
+    "file_size_bytes": 135826,
+    "width": 160,
+    "height": 120
+  },
+  "assessment": {
+    "label": "INCONCLUSIVE_REVIEW_REQUIRED",
+    "calibrated_manipulation_risk": null,
+    "threshold_profile": "default_triage",
+    "human_review_required": true,
+    "escalation_reasons": [
+      "insufficient_valid_experts:0<1",
+      "no_calibrated_fusion_risk_available",
+      "model_output_not_calibrated_on_validation_split"
+    ],
+    "limitations": [
+      "Fusion network unavailable (UNAVAILABLE_NO_TORCH).",
+      "Unavailable modalities/experts: visual(UNAVAILABLE), audio(UNAVAILABLE), temporal_av(UNAVAILABLE)."
+    ]
+  },
+  "provenance": {
+    "status": "VERIFIER_UNAVAILABLE",
+    "validator": null,
+    "signer": null,
+    "details": [
+      "Official `c2pa-python` library is not installed in this runtime.",
+      "Install with: pip install c2pa-python",
+      "No raw C2PA/JUMBF byte markers observed in scanned header/tail."
+    ]
+  },
+  "experts": {
+    "visual": {
+      "status": "UNAVAILABLE",
+      "checkpoint": null,
+      "class_mapping": {},
+      "segments": [],
+      "warnings": [
+        "GenD visual expert unavailable (missing packages: torch, transformers, timm). Install isolated env from environments/requirements-gend.txt."
+      ],
+      "error": null,
+      "setup_hint": "GenD visual expert unavailable (missing packages: torch, transformers, timm). Install isolated env from environments/requirements-gend.txt."
+    },
+    "audio": {
+      "status": "UNAVAILABLE",
+      "checkpoint": null,
+      "class_mapping": {},
+      "segments": [],
+      "warnings": [
+        "AASIST audio expert unavailable (`torch` not installed). Install isolated env from environments/requirements-aasist.txt."
+      ],
+      "error": null,
+      "setup_hint": "AASIST audio expert unavailable (`torch` not installed). Install isolated env from environments/requirements-aasist.txt."
+    },
+    "temporal_av": {
+      "status": "UNAVAILABLE",
+      "checkpoint": null,
+      "segments": [],
+      "warnings": [
+        "BA-TFD+ isolated worker unavailable (`BATFD_PYTHON_EXE` not set or missing). Create a Python 3.10 venv using environments/requirements-batfd.txt (CC BY-NC 4.0 only)."
+      ],
+      "error": null,
+      "setup_hint": "BA-TFD+ isolated worker unavailable (`BATFD_PYTHON_EXE` not set or missing). Create a Python 3.10 venv using environments/requirements-batfd.txt (CC BY-NC 4.0 only).",
+      "license_note": null
+    },
+    "reference": {
+      "status": "MATCH_FOUND",
+      "matches": [
+        {
+          "reference_id": "SYNTH_REF_001",
+          "source_url": "https://example.invalid/synthetic-smoke-fixture",
+          "source_org": "Synthetic Smoke Test Harness",
+          "public_figure_label": "Synthetic Fixture Subject",
+          "sha256": "ffec997164e1819c71cb45452719961afa45b8c757865952acdf1086cf21efdf",
+          "approved_by": "smoke_test_harness",
+          "match_method": "dhash64_audio_envelope_dtw_v1",
+          "overall_match_score": 0.9289,
+          "visual_similarity": 0.8578,
+          "audio_similarity": 1.0,
+          "match_coverage": 0.7,
+          "aligned_regions": [
+            {
+              "query_start_seconds": 0.0,
+              "query_end_seconds": 0.5,
+              "ref_start_seconds": 0.0,
+              "ref_end_seconds": 0.5,
+              "similarity": 1.0
+            },
+            {
+              "query_start_seconds": 0.5,
+              "query_end_seconds": 1.0,
+              "ref_start_seconds": 0.5,
+              "ref_end_seconds": 1.0,
+              "similarity": 1.0
+            },
+            {
+              "query_start_seconds": 1.0,
+              "query_end_seconds": 1.5,
+              "ref_start_seconds": 1.0,
+              "ref_end_seconds": 1.5,
+              "similarity": 1.0
+            },
+            {
+              "query_start_seconds": 1.5,
+              "query_end_seconds": 2.0,
+              "ref_start_seconds": 1.5,
+              "ref_end_seconds": 2.0,
+              "similarity": 1.0
+            },
+            {
+              "query_start_seconds": 2.5,
+              "query_end_seconds": 3.0,
+              "ref_start_seconds": 1.5,
+              "ref_end_seconds": 2.0,
+              "similarity": 0.875
+            },
+            {
+              "query_start_seconds": 3.0,
+              "query_end_seconds": 3.5,
+              "ref_start_seconds": 2.0,
+              "ref_end_seconds": 2.5,
+              "similarity": 0.9062
+            },
+            {
+              "query_start_seconds": 3.5,
+              "query_end_seconds": 4.0,
+              "ref_start_seconds": 2.5,
+              "ref_end_seconds": 3.0,
+              "similarity": 0.875
+            }
+          ],
+          "divergent_intervals": [
+            {
+              "query_start_seconds": 2.0,
+              "query_end_seconds": 2.5,
+              "mean_similarity": 0.6875,
+              "modality": "visual"
+            },
+            {
+              "query_start_seconds": 3.5,
+              "query_end_seconds": 4.0,
+              "mean_similarity": 0.6172,
+              "modality": "visual"
+            }
+          ]
+        }
+      ],
+      "best_match_score": 0.9289,
+      "best_match_coverage": 0.7,
+      "identity_support": {
+        "status": "UNAVAILABLE",
+        "face_identity_similarity": null,
+        "speaker_identity_similarity": null,
+        "supporting_evidence_only": true,
+        "note": "High face or voice identity similarity does NOT prove authenticity; convincing face swaps and voice clones intentionally preserve identity."
+      },
+      "warnings": []
+    }
+  },
+  "timeline": [
+    {
+      "window_index": 0,
+      "start_seconds": 0.0,
+      "end_seconds": 2.0,
+      "label": "INCONCLUSIVE_REVIEW_REQUIRED",
+      "risk_score": null,
+      "expert_weights": {},
+      "evidence_ids": [
+        "frame_002",
+        "frame_003",
+        "frame_004",
+        "frame_005",
+        "frame_006",
+        "aud_010"
+      ],
+      "quality_warnings": [
+        "face_crops_unavailable_full_frame_context_only",
+        "low_estimated_audio_snr",
+        "low_video_resolution"
+      ]
+    },
+    {
+      "window_index": 1,
+      "start_seconds": 1.0,
+      "end_seconds": 3.0,
+      "label": "INCONCLUSIVE_REVIEW_REQUIRED",
+      "risk_score": null,
+      "expert_weights": {},
+      "evidence_ids": [
+        "frame_004",
+        "frame_005",
+        "frame_006",
+        "frame_007",
+        "frame_008"
+      ],
+      "quality_warnings": [
+        "face_crops_unavailable_full_frame_context_only",
+        "low_estimated_audio_snr",
+        "low_video_resolution"
+      ]
+    },
+    {
+      "window_index": 2,
+      "start_seconds": 2.0,
+      "end_seconds": 4.0,
+      "label": "INCONCLUSIVE_REVIEW_REQUIRED",
+      "risk_score": null,
+      "expert_weights": {},
+      "evidence_ids": [
+        "frame_006",
+        "frame_007",
+        "frame_008",
+        "frame_009"
+      ],
+      "quality_warnings": [
+        "face_crops_unavailable_full_frame_context_only",
+        "low_estimated_audio_snr",
+        "low_video_resolution"
+      ]
+    }
+  ],
+  "merged_suspicious_segments": [],
+  "evidence": [
+    {
+      "evidence_id": "prov_001",
+      "kind": "provenance_record",
+      "source": "c2pa_inspector",
+      "start_seconds": null,
+      "end_seconds": null,
+      "summary": "C2PA provenance status: VERIFIER_UNAVAILABLE. Missing C2PA metadata is NOT evidence of manipulation; a valid C2PA credential confirms provenance chain integrity, NOT factual truth.",
+      "metrics": {
+        "status": "VERIFIER_UNAVAILABLE",
+        "validator": null,
+        "signer": null
+      },
+      "artifact_path": null
+    },
+    {
+      "evidence_id": "frame_002",
+      "kind": "visual_frame_evidence",
+      "source": "media_decoder",
+      "start_seconds": 0.0,
+      "end_seconds": 0.0,
+      "summary": "Decoded frame #0 at 0.000s (160x120). No synthetic heatmap fabricated.",
+      "metrics": {
+        "frame_index": 0,
+        "width": 160,
+        "height": 120
+      },
+      "artifact_path": "artifacts/reports/smoke_sample/thumbnails/frame_00000_0.00s.png"
+    },
+    {
+      "evidence_id": "frame_003",
+      "kind": "visual_frame_evidence",
+      "source": "media_decoder",
+      "start_seconds": 0.5,
+      "end_seconds": 0.5,
+      "summary": "Decoded frame #2 at 0.500s (160x120). No synthetic heatmap fabricated.",
+      "metrics": {
+        "frame_index": 2,
+        "width": 160,
+        "height": 120
+      },
+      "artifact_path": "artifacts/reports/smoke_sample/thumbnails/frame_00002_0.50s.png"
+    },
+    {
+      "evidence_id": "frame_004",
+      "kind": "visual_frame_evidence",
+      "source": "media_decoder",
+      "start_seconds": 1.0,
+      "end_seconds": 1.0,
+      "summary": "Decoded frame #4 at 1.000s (160x120). No synthetic heatmap fabricated.",
+      "metrics": {
+        "frame_index": 4,
+        "width": 160,
+        "height": 120
+      },
+      "artifact_path": "artifacts/reports/smoke_sample/thumbnails/frame_00004_1.00s.png"
+    },
+    {
+      "evidence_id": "frame_005",
+      "kind": "visual_frame_evidence",
+      "source": "media_decoder",
+      "start_seconds": 1.5,
+      "end_seconds": 1.5,
+      "summary": "Decoded frame #6 at 1.500s (160x120). No synthetic heatmap fabricated.",
+      "metrics": {
+        "frame_index": 6,
+        "width": 160,
+        "height": 120
+      },
+      "artifact_path": "artifacts/reports/smoke_sample/thumbnails/frame_00006_1.50s.png"
+    },
+    {
+      "evidence_id": "frame_006",
+      "kind": "visual_frame_evidence",
+      "source": "media_decoder",
+      "start_seconds": 2.0,
+      "end_seconds": 2.0,
+      "summary": "Decoded frame #8 at 2.000s (160x120). No synthetic heatmap fabricated.",
+      "metrics": {
+        "frame_index": 8,
+        "width": 160,
+        "height": 120
+      },
+      "artifact_path": "artifacts/reports/smoke_sample/thumbnails/frame_00008_2.00s.png"
+    },
+    {
+      "evidence_id": "frame_007",
+      "kind": "visual_frame_evidence",
+      "source": "media_decoder",
+      "start_seconds": 2.5,
+      "end_seconds": 2.5,
+      "summary": "Decoded frame #10 at 2.500s (160x120). No synthetic heatmap fabricated.",
+      "metrics": {
+        "frame_index": 10,
+        "width": 160,
+        "height": 120
+      },
+      "artifact_path": "artifacts/reports/smoke_sample/thumbnails/frame_00010_2.50s.png"
+    },
+    {
+      "evidence_id": "frame_008",
+      "kind": "visual_frame_evidence",
+      "source": "media_decoder",
+      "start_seconds": 3.0,
+      "end_seconds": 3.0,
+      "summary": "Decoded frame #12 at 3.000s (160x120). No synthetic heatmap fabricated.",
+      "metrics": {
+        "frame_index": 12,
+        "width": 160,
+        "height": 120
+      },
+      "artifact_path": "artifacts/reports/smoke_sample/thumbnails/frame_00012_3.00s.png"
+    },
+    {
+      "evidence_id": "frame_009",
+      "kind": "visual_frame_evidence",
+      "source": "media_decoder",
+      "start_seconds": 3.5,
+      "end_seconds": 3.5,
+      "summary": "Decoded frame #14 at 3.500s (160x120). No synthetic heatmap fabricated.",
+      "metrics": {
+        "frame_index": 14,
+        "width": 160,
+        "height": 120
+      },
+      "artifact_path": "artifacts/reports/smoke_sample/thumbnails/frame_00014_3.50s.png"
+    },
+    {
+      "evidence_id": "aud_010",
+      "kind": "audio_window_evidence",
+      "source": "audio_preprocessor",
+      "start_seconds": 0.0,
+      "end_seconds": 4.0,
+      "summary": "Audio RMS envelope diagnostic generated (visual aid only, not standalone proof of cloning).",
+      "metrics": {
+        "sample_rate": 16000,
+        "duration_seconds": 4.0
+      },
+      "artifact_path": "artifacts/reports/smoke_sample/audio_envelope.svg"
+    },
+    {
+      "evidence_id": "exp_011",
+      "kind": "quality_warning",
+      "source": "gend_pe",
+      "start_seconds": null,
+      "end_seconds": null,
+      "summary": "Expert 'gend_pe' status=UNAVAILABLE: GenD visual expert unavailable (missing packages: torch, transformers, timm). Install isolated env from environments/requirements-gend.txt.",
+      "metrics": {
+        "expert_key": "visual",
+        "status": "UNAVAILABLE"
+      },
+      "artifact_path": null
+    },
+    {
+      "evidence_id": "exp_012",
+      "kind": "quality_warning",
+      "source": "aasist_l",
+      "start_seconds": null,
+      "end_seconds": null,
+      "summary": "Expert 'aasist_l' status=UNAVAILABLE: AASIST audio expert unavailable (`torch` not installed). Install isolated env from environments/requirements-aasist.txt.",
+      "metrics": {
+        "expert_key": "audio",
+        "status": "UNAVAILABLE"
+      },
+      "artifact_path": null
+    },
+    {
+      "evidence_id": "exp_013",
+      "kind": "quality_warning",
+      "source": "batfd_plus",
+      "start_seconds": null,
+      "end_seconds": null,
+      "summary": "Expert 'batfd_plus' status=UNAVAILABLE: BA-TFD+ isolated worker unavailable (`BATFD_PYTHON_EXE` not set or missing). Create a Python 3.10 venv using environments/requirements-batfd.txt (CC BY-NC 4.0 only).",
+      "metrics": {
+        "expert_key": "temporal_av",
+        "status": "UNAVAILABLE"
+      },
+      "artifact_path": null
+    },
+    {
+      "evidence_id": "ref_014",
+      "kind": "reference_alignment_evidence",
+      "source": "reference:SYNTH_REF_001",
+      "start_seconds": null,
+      "end_seconds": null,
+      "summary": "Matched approved reference 'SYNTH_REF_001' (Synthetic Smoke Test Harness) with score 0.929, coverage 0.700, 2 divergent interval(s).",
+      "metrics": {
+        "source_url": "https://example.invalid/synthetic-smoke-fixture",
+        "sha256": "ffec997164e1819c71cb45452719961afa45b8c757865952acdf1086cf21efdf",
+        "approved_by": "smoke_test_harness",
+        "divergent_intervals": [
+          {
+            "query_start_seconds": 2.0,
+            "query_end_seconds": 2.5,
+            "mean_similarity": 0.6875,
+            "modality": "visual"
+          },
+          {
+            "query_start_seconds": 3.5,
+            "query_end_seconds": 4.0,
+            "mean_similarity": 0.6172,
+            "modality": "visual"
+          }
+        ]
+      },
+      "artifact_path": null
+    },
+    {
+      "evidence_id": "warn_015",
+      "kind": "quality_warning",
+      "source": "quality_check",
+      "start_seconds": null,
+      "end_seconds": null,
+      "summary": "Media/pipeline quality warning: PyTorch is not installed; fusion network inference unavailable.",
+      "metrics": {
+        "warning_code": "PyTorch is not installed; fusion network inference unavailable."
+      },
+      "artifact_path": null
+    },
+    {
+      "evidence_id": "warn_016",
+      "kind": "quality_warning",
+      "source": "quality_check",
+      "start_seconds": null,
+      "end_seconds": null,
+      "summary": "Media/pipeline quality warning: face_crops_unavailable_full_frame_context_only",
+      "metrics": {
+        "warning_code": "face_crops_unavailable_full_frame_context_only"
+      },
+      "artifact_path": null
+    },
+    {
+      "evidence_id": "warn_017",
+      "kind": "quality_warning",
+      "source": "quality_check",
+      "start_seconds": null,
+      "end_seconds": null,
+      "summary": "Media/pipeline quality warning: face_detector_unavailable_using_full_frame_context",
+      "metrics": {
+        "warning_code": "face_detector_unavailable_using_full_frame_context"
+      },
+      "artifact_path": null
+    },
+    {
+      "evidence_id": "warn_018",
+      "kind": "quality_warning",
+      "source": "quality_check",
+      "start_seconds": null,
+      "end_seconds": null,
+      "summary": "Media/pipeline quality warning: low_estimated_audio_snr",
+      "metrics": {
+        "warning_code": "low_estimated_audio_snr"
+      },
+      "artifact_path": null
+    },
+    {
+      "evidence_id": "warn_019",
+      "kind": "quality_warning",
+      "source": "quality_check",
+      "start_seconds": null,
+      "end_seconds": null,
+      "summary": "Media/pipeline quality warning: low_video_resolution",
+      "metrics": {
+        "warning_code": "low_video_resolution"
+      },
+      "artifact_path": null
+    }
+  ],
+  "audit": {
+    "pipeline_version": "0.1.0",
+    "output_schema_version": "1.0.0",
+    "feature_schema_version": "1.0.0",
+    "created_at": "2026-12-28T16:51:16.453897+00:00",
+    "execution_mode": "synthetic_smoke_fixture",
+    "model_versions": {
+      "visual": null,
+      "audio": null,
+      "temporal_av": null,
+      "fusion": null
+    },
+    "operational_metrics": {
+      "wall_time_sec": 2.2603,
+      "media_duration_sec": 4.0,
+      "seconds_per_media_minute": 33.904,
+      "clips_per_hour_at_single_worker": 1592.7,
+      "peak_python_alloc_mb": 4.2,
+      "peak_process_rss_mb": 60.68,
+      "peak_cuda_vram_mb": null
+    }
+  }
+}

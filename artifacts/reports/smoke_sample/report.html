@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Forensic Evidence Package — smoke_sample_001</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:#0f172a; margin:0; padding:24px; background:#f8fafc; line-height:1.45; }
+  .container { max-width:980px; margin:0 auto; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:28px; }
+  h1 { font-size:22px; margin:0 0 4px 0; }
+  h2 { font-size:16px; margin:22px 0 8px 0; border-bottom:1px solid #e2e8f0; padding-bottom:4px; }
+  .badge { display:inline-block; padding:6px 12px; border-radius:999px; font-weight:700; font-size:13px; background:#fef3c7; color:#92400e; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+  .card { border:1px solid #e2e8f0; border-radius:8px; padding:12px; background:#f8fafc; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px; }
+  th, td { text-align:left; border-bottom:1px solid #e2e8f0; padding:7px 8px; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; }
+  code { background:#f1f5f9; padding:1px 4px; border-radius:4px; font-size:11.5px; }
+  .disclaimer { font-size:12px; color:#475569; margin-top:20px; padding:10px; border-left:3px solid #64748b; background:#f1f5f9; }
+  @media print { body { background:#fff; padding:0; } .container { border:none; padding:0; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div style="background:#dbeafe;border:1px solid #3b82f6;color:#1e3a8a;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:13px;"><strong>EXECUTION MODE: SYNTHETIC_SMOKE_FIXTURE</strong> — Software pipeline smoke output only; NOT real deepfake detection results.</div>
+  <h1>Forensic Evidence Package</h1>
+  <div style="font-size:12.5px;color:#475569;margin-bottom:14px;">
+    Case ID: <code>smoke_sample_001</code> &middot;
+    Schema: <code>1.0.0</code> &middot;
+    Created: <code>2026-12-28T16:51:16.453897+00:00</code>
+  </div>
+
+  <div class="badge">INCONCLUSIVE_REVIEW_REQUIRED</div>
+  <span style="margin-left:10px;font-size:13px;">
+    Human Review Required: <strong>YES</strong> &middot;
+    Calibrated Risk: <strong>N/A (null — no calibrated fusion model/score available)</strong>
+  </span>
+
+  <div class="grid">
+    <div class="card">
+      <strong>Media Integrity</strong><br/>
+      Filename: <code>synthetic_query_spliced.mkv</code><br/>
+      Type: <code>video</code> &middot; Duration: <code>4.0</code>s<br/>
+      Streams: Video=True, Audio=True<br/>
+      SHA-256: <code style="word-break:break-all;">19711454490cecee001e53e05d3a1c5407c233c41cb2243a176c3ac73aa2cb21</code>
+    </div>
+    <div class="card">
+      <strong>C2PA Content Credentials (Separate Channel)</strong><br/>
+      Status: <strong>VERIFIER_UNAVAILABLE</strong><br/>
+      Validator: <code>none</code><br/>
+      Signer: <code>none</code><br/>
+      <em>Missing credentials are NOT evidence of fakery; valid credentials do NOT prove factual truth.</em>
+    </div>
+  </div>
+
+  <h2>Human Escalation Reasons &amp; Limitations</h2>
+  <div class="grid">
+    <div class="card"><strong>Escalation Reasons</strong><ul><li>insufficient_valid_experts:0&lt;1</li><li>no_calibrated_fusion_risk_available</li><li>model_output_not_calibrated_on_validation_split</li></ul></div>
+    <div class="card"><strong>Limitations</strong><ul><li>Fusion network unavailable (UNAVAILABLE_NO_TORCH).</li><li>Unavailable modalities/experts: visual(UNAVAILABLE), audio(UNAVAILABLE), temporal_av(UNAVAILABLE).</li></ul></div>
+  </div>
+
+  <h2>Specialist Experts &amp; Reference Intelligence</h2>
+  <table><thead><tr><th>Channel</th><th>Status</th><th>Checkpoint</th><th>Notes</th></tr></thead><tbody><tr><td><code>visual</code></td><td><strong>UNAVAILABLE</strong></td><td>—</td><td>GenD visual expert unavailable (missing packages: torch, transformers, timm). Install isolated env from environments/requirements-gend.txt.</td></tr><tr><td><code>audio</code></td><td><strong>UNAVAILABLE</strong></td><td>—</td><td>AASIST audio expert unavailable (`torch` not installed). Install isolated env from environments/requirements-aasist.txt.</td></tr><tr><td><code>temporal_av</code></td><td><strong>UNAVAILABLE</strong></td><td>—</td><td>BA-TFD+ isolated worker unavailable (`BATFD_PYTHON_EXE` not set or missing). Create a Python 3.10 venv using environments/requirements-batfd.txt (CC BY-NC 4.0 only).</td></tr><tr><td><code>reference</code></td><td><strong>MATCH_FOUND</strong></td><td>—</td><td>1 item(s)</td></tr></tbody></table>
+
+  <h2>Timestamped Window Timeline (Raw Unmerged)</h2>
+  <table><thead><tr><th>Window</th><th>Label</th><th>Risk</th><th>Gate Weights</th><th>Quality Warnings</th></tr></thead><tbody><tr><td>0.00s – 2.00s</td><td>INCONCLUSIVE_REVIEW_REQUIRED</td><td>null</td><td>—</td><td>face_crops_unavailable_full_frame_context_only, low_estimated_audio_snr, low_video_resolution</td></tr><tr><td>1.00s – 3.00s</td><td>INCONCLUSIVE_REVIEW_REQUIRED</td><td>null</td><td>—</td><td>face_crops_unavailable_full_frame_context_only, low_estimated_audio_snr, low_video_resolution</td></tr><tr><td>2.00s – 4.00s</td><td>INCONCLUSIVE_REVIEW_REQUIRED</td><td>null</td><td>—</td><td>face_crops_unavailable_full_frame_context_only, low_estimated_audio_snr, low_video_resolution</td></tr></tbody></table>
+
+  <h2>Grounded Evidence Items</h2>
+  <table><thead><tr><th>ID</th><th>Kind</th><th>Time</th><th>Statement</th></tr></thead><tbody><tr><td><code>prov_001</code></td><td>provenance_record</td><td>—</td><td>C2PA provenance status: VERIFIER_UNAVAILABLE. Missing C2PA metadata is NOT evidence of manipulation; a valid C2PA credential confirms provenance chain integrity, NOT factual truth.</td></tr><tr><td><code>frame_002</code></td><td>visual_frame_evidence</td><td>0.00s</td><td>Decoded frame #0 at 0.000s (160x120). No synthetic heatmap fabricated.</td></tr><tr><td><code>frame_003</code></td><td>visual_frame_evidence</td><td>0.50s</td><td>Decoded frame #2 at 0.500s (160x120). No synthetic heatmap fabricated.</td></tr><tr><td><code>frame_004</code></td><td>visual_frame_evidence</td><td>1.00s</td><td>Decoded frame #4 at 1.000s (160x120). No synthetic heatmap fabricated.</td></tr><tr><td><code>frame_005</code></td><td>visual_frame_evidence</td><td>1.50s</td><td>Decoded frame #6 at 1.500s (160x120). No synthetic heatmap fabricated.</td></tr><tr><td><code>frame_006</code></td><td>visual_frame_evidence</td><td>2.00s</td><td>Decoded frame #8 at 2.000s (160x120). No synthetic heatmap fabricated.</td></tr><tr><td><code>frame_007</code></td><td>visual_frame_evidence</td><td>2.50s</td><td>Decoded frame #10 at 2.500s (160x120). No synthetic heatmap fabricated.</td></tr><tr><td><code>frame_008</code></td><td>visual_frame_evidence</td><td>3.00s</td><td>Decoded frame #12 at 3.000s (160x120). No synthetic heatmap fabricated.</td></tr><tr><td><code>frame_009</code></td><td>visual_frame_evidence</td><td>3.50s</td><td>Decoded frame #14 at 3.500s (160x120). No synthetic heatmap fabricated.</td></tr><tr><td><code>aud_010</code></td><td>audio_window_evidence</td><td>0.00s</td><td>Audio RMS envelope diagnostic generated (visual aid only, not standalone proof of cloning).</td></tr><tr><td><code>exp_011</code></td><td>quality_warning</td><td>—</td><td>Expert &#x27;gend_pe&#x27; status=UNAVAILABLE: GenD visual expert unavailable (missing packages: torch, transformers, timm). Install isolated env from environments/requirements-gend.txt.</td></tr><tr><td><code>exp_012</code></td><td>quality_warning</td><td>—</td><td>Expert &#x27;aasist_l&#x27; status=UNAVAILABLE: AASIST audio expert unavailable (`torch` not installed). Install isolated env from environments/requirements-aasist.txt.</td></tr><tr><td><code>exp_013</code></td><td>quality_warning</td><td>—</td><td>Expert &#x27;batfd_plus&#x27; status=UNAVAILABLE: BA-TFD+ isolated worker unavailable (`BATFD_PYTHON_EXE` not set or missing). Create a Python 3.10 venv using environments/requirements-batfd.txt (CC BY-NC 4.0 only).</td></tr><tr><td><code>ref_014</code></td><td>reference_alignment_evidence</td><td>—</td><td>Matched approved reference &#x27;SYNTH_REF_001&#x27; (Synthetic Smoke Test Harness) with score 0.929, coverage 0.700, 2 divergent interval(s).</td></tr><tr><td><code>warn_015</code></td><td>quality_warning</td><td>—</td><td>Media/pipeline quality warning: PyTorch is not installed; fusion network inference unavailable.</td></tr><tr><td><code>warn_016</code></td><td>quality_warning</td><td>—</td><td>Media/pipeline quality warning: face_crops_unavailable_full_frame_context_only</td></tr><tr><td><code>warn_017</code></td><td>quality_warning</td><td>—</td><td>Media/pipeline quality warning: face_detector_unavailable_using_full_frame_context</td></tr><tr><td><code>warn_018</code></td><td>quality_warning</td><td>—</td><td>Media/pipeline quality warning: low_estimated_audio_snr</td></tr><tr><td><code>warn_019</code></td><td>quality_warning</td><td>—</td><td>Media/pipeline quality warning: low_video_resolution</td></tr></tbody></table>
+
+  <div class="disclaimer">
+    <strong>Moderation Triage Notice:</strong> This evidence package supports human trust-and-safety review and is NOT an automated verdict or proof that a person made a statement. Every claim maps strictly to a recorded metadata field or model output. Never present <code>LOW_MANIPULATION_EVIDENCE</code> as &ldquo;verified authentic.&rdquo;
+  </div>
+</div>
+</body>
+</html>

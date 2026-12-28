@@ -1,0 +1,17 @@
+# Isolated Temporal/Multimodal Localization Environment: ControlNet/LAV-DF (BA-TFD / BA-TFD+)
+# Verified from https://github.com/ControlNet/LAV-DF/blob/master/requirements.txt and README.md
+# CRITICAL: Repository specifies Python >= 3.7, < 3.11 (use Python 3.10!) and pytorch_lightning==1.7.*.
+# LICENSE WARNING: CC BY-NC 4.0 (Non-Commercial only).
+# DO NOT install into the core Python 3.11/3.12 environment.
+torch>=1.13.0,<2.1.0
+torchaudio>=0.13.0,<2.1.0
+torchvision>=0.14.0,<0.16.0
+numpy>=1.20.1,<2.0.0
+tqdm>=4.41.1
+av>=8.0.3
+einops>=0.3.0
+pytorch_lightning==1.7.*
+torchmetrics==0.7.*
+scipy>=1.7.3
+pandas>=1.2.0
+toml>=0.10.0

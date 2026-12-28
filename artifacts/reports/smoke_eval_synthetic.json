@@ -1,0 +1,335 @@
+{
+  "data_origin": "SYNTHETIC_FIXTURE_ONLY_NOT_REAL_BENCHMARK_METRICS",
+  "warning": "Generated on synthetic software-smoke features. Do NOT cite as real deepfake detection accuracy.",
+  "comparisons": {
+    "1_gend_pe_only": {
+      "status": "OK",
+      "note": "visual_only",
+      "calibration": {
+        "temperature": 0.65176,
+        "ece_after": 0.072749
+      },
+      "metrics": {
+        "n_samples": 48,
+        "auroc": 0.986111,
+        "auprc": 0.984316,
+        "eer": 0.041667,
+        "brier": 0.036503,
+        "ece": 0.065565,
+        "threshold": 0.5,
+        "tp": 24,
+        "fp": 1,
+        "tn": 23,
+        "fn": 0,
+        "fpr": 0.041667,
+        "fnr": 0.0,
+        "precision": 0.96,
+        "recall": 1.0,
+        "f1": 0.979592,
+        "auroc_ci95": {
+          "low": 0.942308,
+          "high": 1.0
+        },
+        "auprc_ci95": {
+          "low": 0.937591,
+          "high": 1.0
+        }
+      }
+    },
+    "2_aasist_l_only": {
+      "status": "OK",
+      "note": "audio_only",
+      "calibration": {
+        "temperature": 0.19701,
+        "ece_after": 0.05044
+      },
+      "metrics": {
+        "n_samples": 48,
+        "auroc": 0.980903,
+        "auprc": 0.980031,
+        "eer": 0.041667,
+        "brier": 0.044618,
+        "ece": 0.058683,
+        "threshold": 0.5,
+        "tp": 23,
+        "fp": 1,
+        "tn": 23,
+        "fn": 1,
+        "fpr": 0.041667,
+        "fnr": 0.041667,
+        "precision": 0.958333,
+        "recall": 0.958333,
+        "f1": 0.958333,
+        "auroc_ci95": {
+          "low": 0.944348,
+          "high": 1.0
+        },
+        "auprc_ci95": {
+          "low": 0.942909,
+          "high": 1.0
+        }
+      }
+    },
+    "3_batfd_plus_only": {
+      "status": "OK",
+      "note": "temporal_only",
+      "calibration": {
+        "temperature": 0.086071,
+        "ece_after": 0.0
+      },
+      "metrics": {
+        "n_samples": 48,
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "eer": 0.0,
+        "brier": 0.0,
+        "ece": 0.0,
+        "threshold": 0.5,
+        "tp": 24,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "auroc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        },
+        "auprc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        }
+      }
+    },
+    "4_optional_specialist_only": {
+      "status": "SKIPPED_NOT_INTEGRATED",
+      "note": "not_integrated_disabled_by_flag"
+    },
+    "5_simple_calibrated_fusion": {
+      "status": "OK",
+      "note": "logistic_baseline",
+      "calibration": {
+        "temperature": 0.562768,
+        "ece_after": 0.030873
+      },
+      "metrics": {
+        "n_samples": 48,
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "eer": 0.0,
+        "brier": 0.012087,
+        "ece": 0.030416,
+        "threshold": 0.5,
+        "tp": 24,
+        "fp": 1,
+        "tn": 23,
+        "fn": 0,
+        "fpr": 0.041667,
+        "fnr": 0.0,
+        "precision": 0.96,
+        "recall": 1.0,
+        "f1": 0.979592,
+        "auroc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        },
+        "auprc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        }
+      }
+    },
+    "6_full_feature_fusion_baseline": {
+      "status": "OK",
+      "note": "full_logistic_proxy_until_torch_gpu",
+      "calibration": {
+        "temperature": 0.086071,
+        "ece_after": 0.0
+      },
+      "metrics": {
+        "n_samples": 48,
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "eer": 0.0,
+        "brier": 0.0,
+        "ece": 0.0,
+        "threshold": 0.5,
+        "tp": 24,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "auroc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        },
+        "auprc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        }
+      }
+    },
+    "7_fusion_without_quality": {
+      "status": "OK",
+      "note": "ablation_no_quality",
+      "calibration": {
+        "temperature": 0.086071,
+        "ece_after": 0.0
+      },
+      "metrics": {
+        "n_samples": 48,
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "eer": 0.0,
+        "brier": 0.0,
+        "ece": 0.0,
+        "threshold": 0.5,
+        "tp": 24,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "auroc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        },
+        "auprc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        }
+      }
+    },
+    "8_fusion_without_reference": {
+      "status": "OK",
+      "note": "ablation_no_reference",
+      "calibration": {
+        "temperature": 0.086071,
+        "ece_after": 2e-06
+      },
+      "metrics": {
+        "n_samples": 48,
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "eer": 0.0,
+        "brier": 0.0,
+        "ece": 1e-06,
+        "threshold": 0.5,
+        "tp": 24,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "auroc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        },
+        "auprc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        }
+      }
+    },
+    "9_fusion_without_temporal_av": {
+      "status": "OK",
+      "note": "ablation_no_temporal_av",
+      "calibration": {
+        "temperature": 0.086071,
+        "ece_after": 2.2e-05
+      },
+      "metrics": {
+        "n_samples": 48,
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "eer": 0.0,
+        "brier": 0.000211,
+        "ece": 0.002097,
+        "threshold": 0.5,
+        "tp": 24,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "auroc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        },
+        "auprc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        }
+      }
+    },
+    "10_fusion_missing_audio_modality": {
+      "status": "OK",
+      "note": "degraded_audio_masked",
+      "calibration": {
+        "temperature": 0.086071,
+        "ece_after": 0.0
+      },
+      "metrics": {
+        "n_samples": 48,
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "eer": 0.0,
+        "brier": 0.0,
+        "ece": 1.6e-05,
+        "threshold": 0.5,
+        "tp": 24,
+        "fp": 0,
+        "tn": 24,
+        "fn": 0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "auroc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        },
+        "auprc_ci95": {
+          "low": 1.0,
+          "high": 1.0
+        }
+      }
+    }
+  },
+  "reviewer_study_protocol_demo": {
+    "is_simulated": true,
+    "label": "SIMULATED_HARNESS_NOT_REAL_USER_STUDY",
+    "manual_only": {
+      "n_trials": 20,
+      "mean_time_sec": 164.68,
+      "accuracy": 0.75,
+      "error_rate": 0.25,
+      "mean_confidence": 3.0
+    },
+    "evidence_assisted": {
+      "n_trials": 20,
+      "mean_time_sec": 61.56,
+      "accuracy": 0.75,
+      "error_rate": 0.25,
+      "mean_confidence": 4.0
+    },
+    "time_reduction_pct": 62.62
+  }
+}

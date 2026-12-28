@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forensic-intelligence"
+version = "0.1.0"
+description = "Open-World Multimodal Forensic Intelligence System for Public-Figure Media (India AI Fest 2027, Problem 5)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Forensic Intelligence Engineering Team" }]
+dependencies = [
+    "pydantic>=2.7",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "click>=8.1",
+    "av>=13.0",
+    "pillow>=10.4",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+core = [
+    "PyYAML>=6.0",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+]
+ml = [
+    "torch>=2.2.0",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+]
+gend = [
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "transformers==4.56.2",
+    "timm==1.0.20",
+    "opencv-python-headless==4.12.0.88",
+    "peft==0.15.2",
+    "pytorch-metric-learning==2.8.1",
+    "lightning==2.5.5",
+]
+aasist = [
+    "torch>=2.0.0",
+    "numpy>=1.24",
+    "soundfile>=0.12.1",
+]
+provenance = [
+    "c2pa-python>=0.6.0",
+]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+forensic-cli = "src.cli.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

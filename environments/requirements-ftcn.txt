@@ -1,0 +1,7 @@
+# Optional Legacy Temporal Baseline: yinglinzheng/FTCN (ICCV 2021)
+# Upstream README strongly recommends Docker image:
+#   pytorch/pytorch:1.4-cuda10.1-cudnn7-devel
+# Pretrained weights:
+#   https://github.com/yinglinzheng/FTCN/releases/download/weights/ftcn_tt.pth
+# Note: FTCN is NOT a boundary-matching interval localizer and is disabled by default (configs/models.yaml).
+# Keep strictly isolated in its legacy Docker container if evaluated as an optional research baseline.

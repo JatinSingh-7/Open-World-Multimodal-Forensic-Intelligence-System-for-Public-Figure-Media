@@ -1,0 +1,81 @@
+data_root: "data"
+manifests_dir: "data/manifests"
+strict_holdout_datasets:
+  - "df26"
+
+split_defaults:
+  seed: 42
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  calibration_fraction_of_val: 0.50
+  group_by_source_video: true
+  group_by_identity_or_speaker: true
+  oof_folds: 5
+
+datasets:
+  faceforensics_pp:
+    role: "visual_train_val_test"
+    access: "gated_request_form"
+    license: "FaceForensics++ Terms of Use (academic/non-commercial)"
+    allow_training: true
+  celeb_df_v2:
+    role: "visual_cross_dataset_eval"
+    access: "gated_request_form"
+    license: "Celeb-DF Research License"
+    allow_training: true
+  df40:
+    role: "visual_multi_generator_eval"
+    access: "depends_on_base_corpora"
+    license: "DF40 / base dataset terms"
+    allow_training: false
+  asvspoof5:
+    role: "audio_antispoof_benchmark"
+    access: "open_zenodo_14498691"
+    license: "CC-BY-NC-ND-4.0"
+    allow_training: true
+  fakeavceleb:
+    role: "multimodal_av_eval_and_train"
+    access: "gated_request_form"
+    license: "FakeAVCeleb Research Terms"
+    allow_training: true
+  lav_df:
+    role: "temporal_av_localization"
+    access: "gated_or_release_terms"
+    license: "CC-BY-NC-4.0"
+    allow_training: true
+  av_deepfake1m:
+    role: "temporal_av_localization_scale"
+    access: "signed_eula_required"
+    license: "EULA + CC-BY-NC-4.0"
+    allow_training: true
+  synthforensics:
+    role: "synthetic_video_robustness_holdout"
+    access: "public_hf_non_commercial"
+    license: "CC-BY-NC-4.0"
+    allow_training: false
+  df26:
+    role: "strict_final_holdout_ONLY"
+    access: "controlled_access_hf_form"
+    license: "DF26 Dataset License (eval-only closed-source subset)"
+    allow_training: false
+    allow_threshold_tuning: false
+    allow_architecture_selection: false
+
+robustness_profiles:
+  clean:
+    codec: "raw"
+  social_light:
+    video_bitrate: 1500000
+    scale_factor: 0.75
+    gaussian_blur_radius: 0.5
+    audio_gain_db: 0.0
+  social_heavy:
+    video_bitrate: 450000
+    scale_factor: 0.5
+    gaussian_blur_radius: 1.2
+    pixel_noise_std: 6.0
+    audio_noise_std: 0.015
+    audio_gain_db: -3.0
+  low_fps:
+    target_fps: 10

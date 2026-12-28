@@ -1,0 +1,91 @@
+gend:
+  enabled: true
+  primary_checkpoint: "yermandy/GenD_PE_L"
+  benchmark_checkpoints:
+    - "yermandy/GenD_PE_L"
+    - "yermandy/GenD_CLIP_L_14"
+    - "yermandy/GenD_DINOv3_L"
+  backbone_default: "vit_pe_core_large_patch14_336"
+  input_size: 224
+  face_scale: 1.3
+  face_det_threshold: 0.5
+  class_mapping:
+    "0": "real"
+    "1": "fake"
+  fake_class_index: 1
+  preprocessing_version: "gend_official_pe_224_scale1.3_v1"
+  batch_size: 2
+  cache_enabled: true
+  license: "MIT"
+
+aasist:
+  enabled: true
+  variant: "AASIST-L"
+  checkpoint_path: "artifacts/checkpoints/AASIST-L.pth"
+  full_checkpoint_path: "artifacts/checkpoints/AASIST.pth"
+  sample_rate: 16000
+  nb_samp: 64600
+  class_mapping:
+    "0": "spoof"
+    "1": "bonafide"
+  spoof_class_index: 0
+  bonafide_class_index: 1
+  preprocessing_version: "aasist_official_raw_16k_64600_v1"
+  model_config_l:
+    architecture: "AASIST"
+    nb_samp: 64600
+    first_conv: 128
+    filts: [70, [1, 32], [32, 32], [32, 24], [24, 24]]
+    gat_dims: [24, 32]
+    pool_ratios: [0.4, 0.5, 0.7, 0.5]
+    temperatures: [2.0, 2.0, 100.0, 100.0]
+  expected_params_l: 85306
+  license: "MIT"
+
+batfd_plus:
+  enabled: true
+  isolated_worker: true
+  checkpoint_path: "artifacts/checkpoints/batfd_plus_default.ckpt"
+  python_exe_env: "BATFD_PYTHON_EXE"
+  repo_path_env: "BATFD_REPO_PATH"
+  num_frames: 512
+  max_duration_sec: 40
+  soft_nms:
+    alpha: 0.7234
+    t1: 0.1968
+    t2: 0.4123
+  preprocessing_version: "lavdf_batfd_plus_512f_40s_v1"
+  license: "CC-BY-NC-4.0"
+  commercial_use_allowed: false
+
+optional_experts:
+  f3net:
+    enabled: false
+    checkpoint_path: ""
+    reason_disabled: "Optional frequency-domain expert; enable only after passing compression-robustness ablation."
+  ftcn:
+    enabled: false
+    checkpoint_path: ""
+    reason_disabled: "Legacy PyTorch 1.4 Docker baseline; temporal coherence classifier, not a boundary localizer."
+  face_xray:
+    enabled: false
+    reason_disabled: "Omitted from runtime path: targets blending boundaries only and lacks maintained official release."
+
+fusion:
+  schema_version: "1.0.0"
+  checkpoint_path: "artifacts/checkpoints/fusion_best.pt"
+  scaler_path: "artifacts/checkpoints/fusion_scaler.json"
+  calibration_path: "artifacts/checkpoints/fusion_calibration.json"
+  latent_dim: 128
+  temporal_encoder: "gru"
+  temporal_layers: 1
+  dropout: 0.2
+  use_quality_features: true
+  use_reference_features: true
+  use_temporal_av_features: true
+  loss_weights:
+    video: 1.0
+    segment: 1.0
+    boundary: 0.5
+    aux: 0.3
+    reg: 0.05
