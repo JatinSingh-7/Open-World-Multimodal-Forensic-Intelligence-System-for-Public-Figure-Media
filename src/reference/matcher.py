@@ -19,7 +19,7 @@ from src.reference.library import ReferenceRecord, TrustedReferenceLibrary
 def compute_dhash64(img: Image.Image) -> int:
     """Compute 64-bit difference hash (dHash) using Pillow only."""
     gray = img.convert("L").resize((9, 8), Image.Resampling.BILINEAR)
-    px = list(gray.getdata())
+    px = list(gray.get_flattened_data()) if hasattr(gray, "get_flattened_data") else list(gray.getdata())
     bits = 0
     for row in range(8):
         offset = row * 9
