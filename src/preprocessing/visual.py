@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import math
+import os
+from pathlib import Path
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -110,13 +112,26 @@ class VisualPreprocessor:
         if self._detector_checked:
             return self._detector
         self._detector_checked = True
+        repo = os.getenv("GEND_REPO_PATH", "")
+        weights = os.getenv("FACE_DETECTOR_PATH", "artifacts/checkpoints/det_10g.onnx")
+        if not repo or not os.path.isfile(weights):
+            return None
         try:
-            import cv2  # noqa: F401
-            import onnxruntime  # noqa: F401
-            # Official GenD RetinaFace lives in external GenD checkout (GEND_REPO_PATH)
-            self._detector = None
-        except ImportError:
-            self._detector = None
+            import numpy as np
+
+            from src.detectors.gend_bridge import load_gend_file
+
+            module = load_gend_file(Path(repo), "src/retinaface.py", "src.retinaface")
+            model = module.RetinaFace(weights, providers=["CPUExecutionProvider"])
+            model.prepare(ctx_id=0, nms_thresh=0.4, input_size=(640, 640), det_thresh=self.face_threshold)
+        except (ImportError, OSError):
+            return None
+
+        def detect(image: Any, threshold: float) -> list[tuple[Any, float, Any]]:
+            boxes, points = model.detect(np.asarray(image.convert("RGB"))[:, :, ::-1].copy())
+            return [(b[:4], float(b[4]), points[k].tolist()) for k, b in enumerate(boxes)]
+
+        self._detector = detect
         return self._detector
 
     def detect_and_track(

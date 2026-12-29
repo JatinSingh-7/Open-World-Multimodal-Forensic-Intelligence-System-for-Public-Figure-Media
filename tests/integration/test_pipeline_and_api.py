@@ -10,6 +10,12 @@ from pathlib import Path
 from typing import Any
 
 from scripts.generate_smoke_fixtures import create_synthetic_av_clip
+import os
+
+# These tests check behaviour without models, so ignore any model paths set on this machine.
+for _key in ("GEND_REPO_PATH", "AASIST_REPO_PATH", "BATFD_REPO_PATH", "FACE_DETECTOR_PATH"):
+    os.environ[_key] = ""
+
 from src.api.app import create_app
 from src.pipeline.runner import ForensicPipeline
 from src.reference.library import TrustedReferenceLibrary

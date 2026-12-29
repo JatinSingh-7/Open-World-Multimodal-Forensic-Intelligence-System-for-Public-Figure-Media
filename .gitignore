@@ -9,6 +9,8 @@ __pycache__/
 build/
 dist/
 
+external/
+
 # Virtual environments (keep isolated expert envs out of git)
 .venv/
 .venv-*/

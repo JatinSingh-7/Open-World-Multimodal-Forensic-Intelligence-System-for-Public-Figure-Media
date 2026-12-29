@@ -83,7 +83,7 @@ class AASISTAdapter(BaseExpertAdapter):
             if self.variant == "AASIST-L"
             else "artifacts/checkpoints/AASIST.pth"
         )
-        cp = checkpoint_path or os.getenv("AASIST_CHECKPOINT_PATH", default_ckpt)
+        cp = os.getenv("AASIST_CHECKPOINT_PATH") or checkpoint_path or default_ckpt
         self.checkpoint_path = Path(cp)
         rp = repo_path or os.getenv("AASIST_REPO_PATH", "")
         self.repo_path = Path(rp) if rp else None

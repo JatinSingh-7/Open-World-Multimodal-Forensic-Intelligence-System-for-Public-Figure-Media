@@ -64,7 +64,8 @@ def main() -> None:
                 hit = any(min(f.end_seconds, s[1]) > max(f.start_seconds, s[0]) for s in rec.segments)
                 f.label_window = int(hit)
             else:
-                f.label_window = rec.label_video
+                # A fake clip without timestamps does not say which windows are fake.
+                f.label_window = 0 if rec.label_video == 0 else None
             all_feats.append(f)
 
     save_feature_records_jsonl(all_feats, args.output)

@@ -55,6 +55,15 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/clovaai/aasist/main/mo
 
 Set `GEND_REPO_PATH=..\external\GenD`, `AASIST_REPO_PATH=..\external\aasist`, and (optional) `BATFD_PYTHON_EXE`, `BATFD_REPO_PATH`, `BATFD_CHECKPOINT_PATH` in `.env` or your shell.
 
+## Quick setup for analysis (one environment)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup_inference.ps1
+.\.venv\Scripts\python.exe scripts\run_inference.py path\to\video.mp4 --output-dir artifacts\reports\case_001
+```
+
+Use this instead of the separate environments above. After training, run `scripts/export_logits.py` before `scripts/calibrate.py`.
+
 ## End-to-End Commands
 
 ```powershell

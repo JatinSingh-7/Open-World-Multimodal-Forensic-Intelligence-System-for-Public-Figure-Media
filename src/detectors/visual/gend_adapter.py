@@ -11,6 +11,7 @@ Verified official PerceptionEncoder preprocessing (`yermandy/GenD/src/hf/modelin
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -18,6 +19,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from src.detectors.gend_bridge import load_gend_file
 from src.detectors.base import (
     BaseExpertAdapter,
     ExpertOutput,
@@ -113,9 +115,8 @@ class GenDAdapter(BaseExpertAdapter):
             return
         import torch  # type: ignore
 
-        if self.repo_path and str(self.repo_path) not in sys.path:
-            sys.path.insert(0, str(self.repo_path))
-        from src.hf.modeling_gend import GenD  # type: ignore
+        assert self.repo_path is not None
+        GenD = load_gend_file(self.repo_path, "src/hf/modeling_gend.py", "gend_modeling").GenD
 
         if self.requested_device == "auto":
             dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -127,6 +128,21 @@ class GenDAdapter(BaseExpertAdapter):
         self._model = model
         self._preproc = model.feature_extractor.preprocess
         self._device = dev
+
+    def _face_crop(self, image: Any, det: FaceDetection) -> Any:
+        """Official GenD five-landmark alignment; box crop if landmarks are absent."""
+        if not det.landmarks or self.repo_path is None:
+            return crop_face_with_scale(image, det, self.face_scale)
+        import numpy as np
+        from PIL import Image
+
+        load_gend_file(self.repo_path, "src/retinaface.py", "src.retinaface")
+        official = load_gend_file(self.repo_path, "detector.py", "gend_detector")
+        bgr = np.asarray(image.convert("RGB"))[:, :, ::-1].copy()
+        aligned, _ = official.align_face(
+            bgr, np.array(det.landmarks, dtype=np.float32), target_size=(256, 256), scale=self.face_scale
+        )
+        return Image.fromarray(aligned[:, :, ::-1].copy())
 
     def _cache_path(self, sha256: str) -> Path | None:
         if not self.cache_dir or not sha256:
@@ -143,7 +159,11 @@ class GenDAdapter(BaseExpertAdapter):
         detections_by_frame: dict[int, list[FaceDetection]] = kwargs.get("detections_by_frame", {})
         sha256: str = kwargs.get("sha256", "")
 
-        cache_file = self._cache_path(sha256)
+        signature = repr([(f.frame_index, round(f.pts_seconds, 3)) for f in frames])
+        signature += repr([(w.start_seconds, w.end_seconds) for w in windows])
+        signature += repr([(k, [d.bbox for d in v]) for k, v in sorted(detections_by_frame.items())])
+        digest = hashlib.sha256(signature.encode()).hexdigest()[:16]
+        cache_file = self._cache_path(f"{sha256}_{digest}" if sha256 else "")
         if cache_file and cache_file.exists():
             cached = ExpertOutput.model_validate_json(cache_file.read_text(encoding="utf-8"))
             cached.execution_time_ms = round((time.perf_counter() - t0) * 1000.0, 2)
@@ -160,15 +180,25 @@ class GenDAdapter(BaseExpertAdapter):
         for frame in frames:
             dets = detections_by_frame.get(frame.frame_index, [])
             real_dets = [d for d in dets if not d.is_full_frame_fallback]
-            if real_dets:
-                # Choose largest face only when no target track was pre-filtered
-                largest = max(
-                    real_dets,
-                    key=lambda d: max(0.0, d.bbox[2] - d.bbox[0]) * max(0.0, d.bbox[3] - d.bbox[1]),
-                )
-                crops.append((frame.frame_index, crop_face_with_scale(frame.image, largest, self.face_scale), False))
-            else:
-                crops.append((frame.frame_index, frame.image, True))
+            if not real_dets:
+                continue  # as in official GenD: frames without a face are not scored
+            largest = max(
+                real_dets,
+                key=lambda d: max(0.0, d.bbox[2] - d.bbox[0]) * max(0.0, d.bbox[3] - d.bbox[1]),
+            )
+            crops.append((frame.frame_index, self._face_crop(frame.image, largest), False))
+
+        if not crops:
+            return ExpertOutput(
+                expert_name=self.expert_name,
+                modality=self.modality,
+                status=ExpertStatus.UNAVAILABLE,
+                checkpoint_id=self.checkpoint_id,
+                preprocessing_version=GEND_PREPROC_VERSION,
+                class_mapping=GEND_CLASS_MAPPING,
+                warnings=["no_face_detected_or_face_detector_not_configured"],
+                license_note="MIT (yermandy/GenD)",
+            )
 
         with torch.no_grad():
             for i in range(0, len(crops), self.batch_size):

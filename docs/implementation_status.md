@@ -13,11 +13,11 @@ Execution Host Inspected: **Remote Linux CPU Devbox (`devbox`, Ubuntu 24.04.5 LT
 | Secure intake (`src/ingest/intake.py`): magic bytes, Pillow/PyAV validation, SHA-256, immutable original | **COMPLETE** | Tested with image & MKV AV fixtures. |
 | C2PA provenance inspector (`src/provenance/c2pa_inspector.py`) | **PARTIAL (SDK absent here)** | Official `c2pa-python` path implemented; falls back cleanly to `VERIFIER_UNAVAILABLE` + read-only raw marker scan when `c2pa` is not installed. |
 | PyAV media decoder, PTS sync, VFR/rotation/multi-track handling (`src/preprocessing/media.py`) | **COMPLETE** | Works numpy-free via PyAV 19.0.2 + Pillow 13.0.0. Standalone `ffmpeg`/`ffprobe` binaries absent here (optional enrichment). |
-| Timestamp sliding windows, visual quality/IoU tracking, audio SNR/clipping/exact AASIST 64,600 pad | **COMPLETE** | Verified by unit tests. RetinaFace hook requires external `GenD` + `cv2` + `onnxruntime`. |
+| Timestamp sliding windows, visual quality/IoU tracking, audio SNR/clipping/exact AASIST 64,600 pad | **COMPLETE** | Verified by unit tests. Official GenD `RetinaFace` ONNX hook wired via `FACE_DETECTOR_PATH` / `artifacts/checkpoints/det_10g.onnx` + `gend_bridge`. |
 | Manifest schema (nullable labels), dataset adapters, connected-component `LeakageSafeSplitter`, DF26 lock | **COMPLETE** | DF26 hard-block enforced & tested. |
 | Robustness transforms (`src/datasets/robustness.py`) | **COMPLETE** | Re-encodes video/audio degradations via PyAV + Pillow. |
-| GenD-PE visual adapter (`src/detectors/visual/gend_adapter.py`) | **ADAPTER COMPLETE / CHECKPOINT UNAVAILABLE** | Verified `0=real, 1=fake` mapping and official PE 224/scale 1.3 conventions. Cannot run neural inference in this VM (missing `torch`, `transformers`, `timm`, repo, HF network). |
-| AASIST-L audio adapter (`src/detectors/audio/aasist_adapter.py`) | **ADAPTER COMPLETE / CHECKPOINT UNAVAILABLE** | Verified `0=spoof, 1=bonafide` mapping and `AASIST-L.conf` (85,306 params). Cannot run neural inference here (missing `torch`, `AASIST-L.pth`, repo). |
+| GenD-PE visual adapter (`src/detectors/visual/gend_adapter.py`) | **ADAPTER COMPLETE / CHECKPOINT UNAVAILABLE** | Verified `0=real, 1=fake` mapping, `gend_bridge` (`src` collision fix), official 5-landmark `align_face`, digest cache key, and faceless-frame skipping (`UNAVAILABLE` if no faces). Cannot run neural inference here (missing `torch`, `transformers`, `timm`, repo, HF network). |
+| AASIST-L audio adapter (`src/detectors/audio/aasist_adapter.py`) | **ADAPTER COMPLETE / CHECKPOINT UNAVAILABLE** | Verified `0=spoof, 1=bonafide` mapping, `AASIST-L.conf` (85,306 params), and `AASIST_CHECKPOINT_PATH` env var precedence. Cannot run neural inference here (missing `torch`, `AASIST-L.pth`, repo). |
 | BA-TFD+ isolated adapter + worker (`batfd_adapter.py`, `scripts/workers/batfd_worker.py`) | **ADAPTER COMPLETE / WORKER STUBBED** | Subprocess JSON IPC contract and timestamp mapping complete. Upstream LAV-DF 512-frame tensor hook must be verified against local checkout inside Python 3.10 `.venv-batfd`. `CC BY-NC 4.0`. |
 | Optional F3-Net / FTCN adapters | **DISABLED BY FLAG** | Explicitly marked `UNAVAILABLE` pending ablation / legacy Docker setup. |
 | Trusted Reference Library + dHash/Audio-Envelope DTW Matcher (`src/reference/`) | **COMPLETE** | Verified detecting spliced divergent segment; identity support segregated. |
@@ -30,11 +30,21 @@ Execution Host Inspected: **Remote Linux CPU Devbox (`devbox`, Ubuntu 24.04.5 LT
 
 ## Measured Verification Results (This VM — Software Only)
 - `python3 -m compileall -q src scripts tests` -> **exit 0**.
-- `python3 -m unittest discover -s tests -v` -> **Ran 24 tests in 5.012s — OK** (0 warnings).
+- `python3 -m unittest discover -s tests -v` -> **Ran 27 tests in 5.711s — OK** (0 warnings).
+- `python3 scripts/export_logits.py --help` -> **exit 0**.
 - CLI smoke inference (`scripts/run_inference.py` on synthetic MKV fixture): generated `artifacts/reports/smoke_sample/report.json` (`label="INCONCLUSIVE_REVIEW_REQUIRED"`, `calibrated_manipulation_risk=null`, `human_review_required=true`, `provenance.status="VERIFIER_UNAVAILABLE"`, `reference.status="MATCH_FOUND"`) and `report.html` + 8 thumbnails + `audio_envelope.svg`.
 - CLI smoke evaluation (`scripts/evaluate.py` on synthetic feature splits): generated `artifacts/reports/smoke_eval_synthetic.json` with `data_origin="SYNTHETIC_FIXTURE_ONLY_NOT_REAL_BENCHMARK_METRICS"` and all 10 ablation keys (`4_optional_specialist_only` marked `SKIPPED_NOT_INTEGRATED`).
 - `artifacts/checkpoints/`: **does not exist (zero fabricated model weights)**.
 - Real deepfake benchmark AUROC / FPR / FNR / EER / AP: **NOT MEASURED YET** (blocked by missing GPU, PyPI/HF network, checkpoints, and licensed datasets).
+
+## Integrated Fixes (`forensic-fixed.zip`, `2026-12-29`)
+- Added `src/detectors/gend_bridge.py` (`load_gend_file`) to isolate `yermandy/GenD` imports from this project's `src` package namespace.
+- Added UTF-8 BOM-safe `_load_dotenv()` in `src/__init__.py` without overriding already-set environment variables.
+- Wired official GenD `RetinaFace` ONNX detection (`FACE_DETECTOR_PATH` / `artifacts/checkpoints/det_10g.onnx`) in `src/preprocessing/visual.py` and 5-landmark `align_face`, frame/window/bbox digest cache key, and faceless-frame skipping (`UNAVAILABLE` when no faces found) in `src/detectors/visual/gend_adapter.py`.
+- Gave `AASIST_CHECKPOINT_PATH` environment variable precedence over the constructor default in `src/detectors/audio/aasist_adapter.py`.
+- Fixed window-level supervision in `scripts/extract_features.py`: fake videos without segment timestamps now set `label_window=None` (only real videos set `0`).
+- Added `scripts/export_logits.py` (validation logits export for `scripts/calibrate.py`), `environments/requirements-inference.txt`, `scripts/setup_inference.ps1`, `.gitignore` entry for `external/`, and updated `README.md`.
+- Cleared model env vars in `tests/integration/test_pipeline_and_api.py` and `test_missing_dependencies_return_unavailable`, and added unit tests for `load_gend_file`, `AASIST_CHECKPOINT_PATH` precedence, and `_load_dotenv`.
 
 ## Blockers in This Remote Runtime
 1. **No CUDA GPU / no `nvidia-smi`**: GPU training and fast backbone inference cannot run on `devbox`.
